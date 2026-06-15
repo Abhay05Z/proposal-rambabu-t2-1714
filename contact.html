@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Rambabu</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #faf8f5;
+            --bg-secondary: #f3ede4;
+            --accent-primary: #111111;
+            --accent-secondary: #c5a880;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --glass-bg: #ffffff;
+            --glass-border: rgba(17, 17, 17, 0.08);
+            --glass-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
+            --border-color: #e2e8f0;
+        }
+
+        .theme-navy {
+            --bg-primary: #0a1128;
+            --bg-secondary: #001f54;
+            --accent-primary: #fcfcfc;
+            --accent-secondary: #c5a880;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(10, 17, 40, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            --border-color: rgba(255,255,255,0.15);
+        }
+
+        .theme-obsidian {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --accent-primary: #fcfcfc;
+            --accent-secondary: #e2e8f0;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(30, 30, 30, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            --border-color: rgba(255,255,255,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header & Nav */
+        header {
+            padding: 1.5rem 0;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            font-family: 'Playfair Display', serif;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--accent-primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-primary);
+        }
+
+        /* Title section */
+        .page-title {
+            padding: 7rem 0 3rem 0;
+            text-align: center;
+        }
+
+        .page-title h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Details & Form */
+        .contact-layout {
+            padding: 2rem 0 6rem 0;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .info-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 3.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .info-icon {
+            width: 3rem;
+            height: 3rem;
+            background: var(--bg-secondary);
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-details h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-primary);
+        }
+
+        .info-details p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Form */
+        .form-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 4rem 3.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-control {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 0.95rem 1.25rem;
+            color: var(--accent-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        /* Maps Embed */
+        .map-section {
+            padding: 4rem 0 6rem 0;
+        }
+
+        .map-wrapper {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            box-shadow: var(--glass-shadow);
+            height: 450px;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Floating Actions */
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .float-btn {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .float-call {
+            background: #111;
+        }
+
+        .float-maps {
+            background: #c5a880;
+        }
+
+        @media (max-width: 992px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Rambabu</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html" class="active">Contact Us</a></li>
+                </ul>
+            </nav>
+            <a href="tel:08078671721" class="btn btn-secondary">Call Now</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Title -->
+        <section class="page-title">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Reach out to our professional team for bookings, general queries, or immediate consultation requests.</p>
+            </div>
+        </section>
+
+        <!-- Layout -->
+        <section class="contact-layout container">
+            <div class="info-card">
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-details">
+                        <h3>Call Direct</h3>
+                        <p>08078671721</p>
+                        <p style="font-size:0.8rem; margin-top:0.25rem; color:var(--text-muted);">Mon-Sat: 9am - 6pm</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-details">
+                        <h3>Our Location</h3>
+                        <p>Jaipur, India</p>
+                        <a href="https://www.google.com/maps/place/Rambabu/@26.932024,75.7987805,16z/data=!3m1!4b1!4m6!3m5!1s0x396db3e4dd100001:0xe36f139644748e61!8m2!3d26.932024!4d75.7987805!16s%2Fg%2F11g865vwn3?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" style="font-size:0.8rem; color:var(--accent-secondary); text-decoration:none; margin-top:0.25rem; display:inline-block; font-weight:700;">Open Google Maps ↗</a>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-details">
+                        <h3>Email Contact</h3>
+                        <p>info@Rambabu.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="form-card">
+                <h2 style="font-size:2rem; margin-bottom:2.5rem; font-family:'Playfair Display',serif;">Send An Enquiry</h2>
+                <form onsubmit="alert('Thank you! Your enquiry has been received.'); return false;">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" class="form-control" required placeholder="E.g., Amit Patel">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" required placeholder="E.g., 98765 43210">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" class="form-control" rows="5" required placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Submit Inquiry</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Google Maps Embed Section -->
+        <section class="map-section container">
+            <div class="page-title" style="padding: 0 0 2rem 0;">
+                <h2>Our Location on the Map</h2>
+                <p>Visit our main office or get directions directly to our consultation chambers.</p>
+            </div>
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720000!2d72.0000000!3d19.0000000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTkuMDAwMCc0OC4wIk4gNzLCMDAnMDAuMCJFOw!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <a href="index.html" class="logo">Rambabu</a>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="https://www.google.com/maps/place/Rambabu/@26.932024,75.7987805,16z/data=!3m1!4b1!4m6!3m5!1s0x396db3e4dd100001:0xe36f139644748e61!8m2!3d26.932024!4d75.7987805!16s%2Fg%2F11g865vwn3?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank">View on Google Maps</a></li>
+            </ul>
+            <p>&copy; 2026 Rambabu. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Actions -->
+    <div class="floating-cta">
+        <a href="tel:08078671721" class="float-btn float-call" title="Call Business">📞</a>
+        <a href="https://www.google.com/maps/place/Rambabu/@26.932024,75.7987805,16z/data=!3m1!4b1!4m6!3m5!1s0x396db3e4dd100001:0xe36f139644748e61!8m2!3d26.932024!4d75.7987805!16s%2Fg%2F11g865vwn3?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="float-btn float-maps" title="Open in Google Maps">📍</a>
+    </div>
+
+    <script>
+        const savedTheme = localStorage.getItem('selected-theme-2');
+        if (savedTheme) {
+            if (savedTheme === 'navy') document.body.className = 'theme-navy';
+            if (savedTheme === 'obsidian') document.body.className = 'theme-obsidian';
+        }
+    </script>
+</body>
+</html>

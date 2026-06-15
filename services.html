@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Rambabu</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #faf8f5;
+            --bg-secondary: #f3ede4;
+            --accent-primary: #111111;
+            --accent-secondary: #c5a880;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --glass-bg: #ffffff;
+            --glass-border: rgba(17, 17, 17, 0.08);
+            --glass-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
+            --border-color: #e2e8f0;
+        }
+
+        .theme-navy {
+            --bg-primary: #0a1128;
+            --bg-secondary: #001f54;
+            --accent-primary: #fcfcfc;
+            --accent-secondary: #c5a880;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(10, 17, 40, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            --border-color: rgba(255,255,255,0.15);
+        }
+
+        .theme-obsidian {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --accent-primary: #fcfcfc;
+            --accent-secondary: #e2e8f0;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(30, 30, 30, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            --border-color: rgba(255,255,255,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header & Nav */
+        header {
+            padding: 1.5rem 0;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            font-family: 'Playfair Display', serif;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--accent-primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-primary);
+        }
+
+        /* Title section */
+        .page-title {
+            padding: 7rem 0 3rem 0;
+            text-align: center;
+        }
+
+        .page-title h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Grid */
+        .services {
+            padding: 2rem 0 6rem 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .service-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 3rem 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--glass-shadow);
+            border-color: var(--accent-primary);
+        }
+
+        .service-num {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--accent-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Packages Section */
+        .pricing {
+            padding: 6rem 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .price-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 3.5rem 2.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .price-card.popular {
+            border-color: var(--accent-primary);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .price-amount span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .price-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .price-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            color: var(--accent-secondary);
+            font-weight: bold;
+        }
+
+        .price-btn {
+            width: 100%;
+        }
+
+        /* Service Process Steps */
+        .process-section {
+            padding: 6rem 0;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .process-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 3.5rem 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .process-card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .process-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--accent-secondary);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .process-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent-primary);
+        }
+
+        .process-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Banner CTA */
+        .cta-banner {
+            padding: 6rem 0;
+            background: var(--accent-gradient);
+            color: var(--bg-primary);
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 1px solid var(--accent-primary);
+        }
+
+        .cta-banner-content h2 {
+            font-size: 2.75rem;
+            margin-bottom: 1rem;
+            color: var(--bg-primary);
+        }
+
+        .cta-banner-content p {
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Floating Actions */
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .float-btn {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .float-call {
+            background: #111;
+        }
+
+        .float-maps {
+            background: #c5a880;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Rambabu</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <a href="tel:08078671721" class="btn btn-secondary">Call Now</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Title -->
+        <section class="page-title">
+            <div class="container">
+                <h1>Our Offerings</h1>
+                <p>We pride ourselves on offering bespoke, premium Real estate agent services designed to exceed standard industry benchmarks in Jaipur.</p>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="services container">
+            <div class="services-grid">
+                
+            <div class="service-card">
+                <span class="service-num">I</span>
+                <h3>Property Sales</h3>
+                <p>Exclusive listings of premium residential homes and high-growth commercial properties.</p>
+            </div>
+        
+
+            <div class="service-card">
+                <span class="service-num">II</span>
+                <h3>Rental Management</h3>
+                <p>End-to-end landlord services, rigorous tenant vetting, and proactive maintenance coordination.</p>
+            </div>
+        
+
+            <div class="service-card">
+                <span class="service-num">III</span>
+                <h3>Market Valuation</h3>
+                <p>Comprehensive property evaluation reports utilizing real-time local sales data and historical trends.</p>
+            </div>
+        
+
+            <div class="service-card">
+                <span class="service-num">IV</span>
+                <h3>Investment Consulting</h3>
+                <p>Strategic advice on property portfolio building, commercial investments, and real estate development.</p>
+            </div>
+        
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Investment Packages</h2>
+                    <p>Select a structured service package designed to fit your unique requirements and goals.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <h3>Standard Program</h3>
+                        <div class="price-amount">$199<span>/mo</span></div>
+                        <ul class="price-features">
+                            <li>Essential service operations</li>
+                            <li>Standard response times</li>
+                            <li>Weekly diagnostic reviews</li>
+                            <li>Basic customer support access</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-secondary price-btn">Get Started</a>
+                    </div>
+
+                    <div class="price-card popular">
+                        <span class="popular-badge">Most Popular</span>
+                        <h3>Premium Program</h3>
+                        <div class="price-amount">$399<span>/mo</span></div>
+                        <ul class="price-features">
+                            <li>All Standard service features</li>
+                            <li>Priority queue scheduling</li>
+                            <li>Bi-weekly optimization visits</li>
+                            <li>Dedicated project manager</li>
+                            <li>24/7 Premium customer hotline</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary price-btn">Choose Premium</a>
+                    </div>
+
+                    <div class="price-card">
+                        <h3>Custom Enterprise</h3>
+                        <div class="price-amount">Custom<span></span></div>
+                        <ul class="price-features">
+                            <li>Full bespoke service architecture</li>
+                            <li>Immediate support deployment</li>
+                            <li>On-demand technician priority</li>
+                            <li>Unlimited custom consultations</li>
+                            <li>Complete satisfaction warranty</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-secondary price-btn">Enquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="process-section container">
+            <div class="page-title" style="padding: 0 0 2rem 0;">
+                <h2>Our Execution Strategy</h2>
+                <p>How we ensure frictionless custom delivery for each and every client project.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <span class="process-number">01 / consultation</span>
+                    <h3>Requirements Gathering</h3>
+                    <p>We analyze your specific requirements and create a tailored outline plan at no upfront cost.</p>
+                </div>
+                <div class="process-card">
+                    <span class="process-number">02 / proposal</span>
+                    <h3>Proposal Review</h3>
+                    <p>We present a transparent pricing program and review layouts before any physical setups start.</p>
+                </div>
+                <div class="process-card">
+                    <span class="process-number">03 / execution</span>
+                    <h3>Rigorous setups</h3>
+                    <p>Our certified technicians carry out the required work following rigorous industry standards.</p>
+                </div>
+                <div class="process-card">
+                    <span class="process-number">04 / compliance</span>
+                    <h3>Quality Checklist</h3>
+                    <p>We complete final checks and deliver a direct post-execution report to ensure 100% satisfaction.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="cta-banner">
+            <div class="container cta-banner-content">
+                <h2>Ready to Elevate Your Strategy?</h2>
+                <p>Get in touch with our representative in Jaipur to book an priority booking slot today.</p>
+                <a href="contact.html" class="btn btn-secondary" style="background: var(--bg-primary); color: var(--accent-primary); border-color: var(--bg-primary);">Get Priority Slot</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <a href="index.html" class="logo">Rambabu</a>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="https://www.google.com/maps/place/Rambabu/@26.932024,75.7987805,16z/data=!3m1!4b1!4m6!3m5!1s0x396db3e4dd100001:0xe36f139644748e61!8m2!3d26.932024!4d75.7987805!16s%2Fg%2F11g865vwn3?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank">View on Google Maps</a></li>
+            </ul>
+            <p>&copy; 2026 Rambabu. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Actions -->
+    <div class="floating-cta">
+        <a href="tel:08078671721" class="float-btn float-call" title="Call Business">📞</a>
+        <a href="https://www.google.com/maps/place/Rambabu/@26.932024,75.7987805,16z/data=!3m1!4b1!4m6!3m5!1s0x396db3e4dd100001:0xe36f139644748e61!8m2!3d26.932024!4d75.7987805!16s%2Fg%2F11g865vwn3?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="float-btn float-maps" title="Open in Google Maps">📍</a>
+    </div>
+
+    <script>
+        const savedTheme = localStorage.getItem('selected-theme-2');
+        if (savedTheme) {
+            if (savedTheme === 'navy') document.body.className = 'theme-navy';
+            if (savedTheme === 'obsidian') document.body.className = 'theme-obsidian';
+        }
+    </script>
+</body>
+</html>
